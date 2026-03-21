@@ -1,5 +1,4 @@
 import numpy as np
-import importlib
 from internal_energy import get_curvature_energy, get_continuity_energy
 
 
@@ -8,6 +7,7 @@ def evolve_snake(contour, image_energy_map, alpha, beta, gamma, iterations):
     Evolves the snake contour by minimizing internal and external energies
     """
     contour = np.array(contour, dtype=np.int32)
+    h, w = image_energy_map.shape
     num_points = len(contour)
 
     for _ in range(iterations):
@@ -32,15 +32,14 @@ def evolve_snake(contour, image_energy_map, alpha, beta, gamma, iterations):
 
             for dx in [-1, 0, 1]:
                 for dy in [-1, 0, 1]:
-                    neighbor = curr_pt + np.array([dy, dx])
+                    # Contour points are represented as (x, y)
+                    neighbor = curr_pt + np.array([dx, dy])
 
-
-                    if (0 <= neighbor[0] < image_energy_map.shape[0] and
-                        0 <= neighbor[1] < image_energy_map.shape[1]):
+                    if 0 <= neighbor[0] < w and 0 <= neighbor[1] < h:
 
                         e_cont = get_continuity_energy(neighbor, next_pt, avg_dist)
                         e_curv = get_curvature_energy(prev_pt, neighbor, next_pt)
-                        e_img = image_energy_map[neighbor[0], neighbor[1]]
+                        e_img = image_energy_map[neighbor[1], neighbor[0]]
 
                         total_energy = (alpha * e_cont) + (beta * e_curv) + (gamma * e_img)
 

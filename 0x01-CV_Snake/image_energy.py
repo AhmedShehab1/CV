@@ -10,6 +10,7 @@ def get_image_energy(image_path):
         raise FileNotFoundError(f'Could not load image at {image_path}')
     
     gray_img = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    gray_img = cv2.GaussianBlur(gray_img, (15, 15), 0)
 
     # 1. Compute gradients in x and y
     sobelx = cv2.Sobel(gray_img, cv2.CV_64F, 1, 0, ksize=3)
