@@ -14,7 +14,7 @@ basedir = Path(__file__).resolve().parent
 def main():
     # 1. Setup Parameters
     image_path = basedir / 'fish.png'  # or 'apple.png', 'phantom.png'
-    alpha, beta, gamma = 0.1, 1.0, 1.2  # Weights: Adjust these for each image!
+    alpha, beta, gamma = 1.0, 1.0, 1.2  # Balanced defaults with local normalization
     num_iterations = 100
     num_points = 60
     
